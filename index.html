@@ -14,30 +14,22 @@ window.moveUp=function(arr,index){moveItem(arr,index,index-1)};window.moveDown=f
 const moveItem = (arr, fromIndex, toIndex) => {
   const [item] = arr.splice(fromIndex, 1); // Remove item
   arr.splice(toIndex, 0, item);           // Insert at new index
-};
-
-
-function listfiles() {
+};function listfiles() {
     var indexes=0
     for (let index of myFile.files) {
         console.log(indexes+" - "+index.name)
         indexes++
     }
-}
-function time(ms) {
+};function time(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-function downloadUrl(url, filename) {
+};function downloadUrl(url, filename) {
     const a = document.createElement('a');
     a.href = url;
     a.download = filename || url.split('/').pop(); // Suggest a filename
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-}
-
-async function reorder(){
+};async function reorder(){
     var filecount=newOrder.length
     for (let index of newOrder) {
         downloadUrl(URL.createObjectURL(myFile.files[Number((document.getElementById('song'+(filecount))).dataset.file)]),"0"+filecount+" - "+myFile.files[Number((document.getElementById('song'+(filecount))).dataset.file)].name.slice(myFile.files[Number((document.getElementById('song'+(filecount))).dataset.file)].name.indexOf("- ")+2,99999))
